@@ -7,7 +7,7 @@ try {
 } catch(e) {}
 
 if(Debug) {
-    { debug } = new Debugger('myapp');
+    debug = new Debug.Debugger('myapp').debug;
 }
 else {
     debug = () => {};
