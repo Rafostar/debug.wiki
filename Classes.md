@@ -1,15 +1,18 @@
+### Debug.Debugger
 ```javascript
-class Debugger(String debug_name, Object options)
+let myApp = new Debug.Debugger(name, options)
 ```
-`debug_name` - set name of the created debugger object. Once set, its `debug()` function will be enabled automatically when `DEBUG` env variable contains a matching name.
+`name` - set name of the created debugger object. The `myApp.debug()` function will be enabled automatically when `DEBUG` env variable contains a matching name.
 
 `options` - an object containing configuration properties:
-*  `enabled` - change enabled state (boolean),
-*  `name_font` - font to use for displaying debugger name (string [TextFont](https://github.com/Rafostar/gjs-debug/wiki/Constants#textfont)),
-*  `name_color` - color to use for displaying debugger name (string [TextColor](https://github.com/Rafostar/gjs-debug/wiki/Constants#textcolor)),
-*  `message_font` - font to use for displaying passed debug text (string [TextFont](https://github.com/Rafostar/gjs-debug/wiki/Constants#textfont)),
-*  `message_color` - color to use for displaying passed debug text (string [TextColor](https://github.com/Rafostar/gjs-debug/wiki/Constants#textcolor)),
-*  `time_font` - font to use for displaying time (string [TextFont](https://github.com/Rafostar/gjs-debug/wiki/Constants#textfont)),
-*  `time_color` - color to use for displaying time (string [TextColor](https://github.com/Rafostar/gjs-debug/wiki/Constants#textcolor)),
+*  `name_printer` - custom printer to use for displaying debugger name ([Ink.Printer](https://github.com/Rafostar/gjs-ink/wiki/Classes#inkprinter))
+*  `message_printer` - custom printer to use for displaying provided text ([Ink.Printer](https://github.com/Rafostar/gjs-ink/wiki/Classes#inkprinter))
+*  `time_printer` - custom printer to use for displaying elapsed time ([Ink.Printer](https://github.com/Rafostar/gjs-ink/wiki/Classes#inkprinter))
+*  `enabled` - force enabled state (boolean)
+*  `print_state` - print messages about enable state changes (boolean - default: `false`)
+*  `json_space` - text indent when printing JSON (number - default: `2`)
 
-All of the above properties can be changed at runtime.
+#### Functions:
+```javascript
+myApp.debug(text) // Prints styled text into `stderr` with elapsed time since previous run.
+```
