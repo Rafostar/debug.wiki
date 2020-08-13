@@ -1,17 +1,15 @@
-When you want to use the `debug.js` script locally, but not necessarily require it to be installed by your app users, then you can add a conditional import in your script with `try-catch`. Here is an example code:
+When you want to use the `Debug` module locally, but not necessarily require it to be installed by your app users, then you can add a conditional import in your script with `try-catch`. Here is an example code:
 
 ```javascript
-let Debug, debug;
+let debugImp = { Debug: null };
 try {
-    Debug = imports.debug;
+    debugImp = imports.debug;
 } catch(e) {}
+const { Debug } = debugImp;
 
-if(Debug) {
-    debug = new Debug.Debugger('myapp').debug;
-}
-else {
-    debug = () => {};
-}
+let debug = (Debug)
+    ? new Debug.Debugger('myapp').debug
+    : () => {};
 
 debug('debug is installed');
 ```
