@@ -1,7 +1,8 @@
-## GJS-DEBUG Script Manual
+## Debug Script Manual
 ### Configuration
-* [[Debugger Class]]
-* [[Constants]]
+* [[Classes]]
+  * [Debug.Debugger](https://github.com/Rafostar/gjs-debug/wiki/Classes#debugdebugger)
+    * [Functions](https://github.com/Rafostar/gjs-debug/wiki/Classes#functions)
 
 ### Tips
 * [[Optional Import]]
